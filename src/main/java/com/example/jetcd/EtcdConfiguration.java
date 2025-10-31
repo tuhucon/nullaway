@@ -20,6 +20,12 @@ import java.util.concurrent.ExecutionException;
 @Slf4j
 public class EtcdConfiguration {
 
+    @Bean
+    String getServiceName(EtcdProperties properties) {
+        log.info("{}", properties);
+        return "Tu hu con";
+    }
+
 
 //    @Bean
 //    Client getClient(EtcdProperties properties) throws ExecutionException, InterruptedException {
