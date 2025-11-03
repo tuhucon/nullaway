@@ -1,6 +1,7 @@
 package com.example.jetcd;
 
 import lombok.extern.slf4j.Slf4j;
+import org.slf4j.MDC;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -16,5 +17,13 @@ public class LogController {
                 .log("hello world");
         log.info("hello 2");
         return "Hello World";
+    }
+
+    @GetMapping("/helloMDC")
+    public String helloMDC() {
+        MDC.put("userId", String.valueOf(System.currentTimeMillis()));
+        MDC.put("userName", "chich choe");
+        log.info("hello DMC");
+        return "Hello MDC";
     }
 }

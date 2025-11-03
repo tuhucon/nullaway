@@ -23,7 +23,7 @@ public class EtcdConfiguration {
     @Bean
     String getServiceName(EtcdProperties properties) {
         log.info("{}", properties);
-        return "Tu hu con";
+        return "TestService";
     }
 
 
