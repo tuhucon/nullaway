@@ -1,13 +1,19 @@
 package com.example.jetcd;
 
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.concurrent.StructuredTaskScope;
+
 @RestController
 @Slf4j
+@AllArgsConstructor
 public class LogController {
+
+    private final TaskServcie taskServcie;
 
     @GetMapping("/hello")
     public String helloWorld() {
@@ -16,7 +22,9 @@ public class LogController {
                 .addKeyValue("userName", "tu hu con")
                 .log("hello world");
         log.info("hello 2");
+
         return "Hello World";
+
     }
 
     @GetMapping("/helloMDC")
@@ -24,6 +32,23 @@ public class LogController {
         MDC.put("userId", String.valueOf(System.currentTimeMillis()));
         MDC.put("userName", "chich choe");
         log.info("hello DMC");
+
         return "Hello MDC";
+
+    }
+
+    @GetMapping("/scope")
+    public String scope() throws InterruptedException{
+        try(var scope = StructuredTaskScope.open()) {
+            var task1 = scope.fork(() -> taskServcie.doTask("task1", null));
+            var task2 = scope.fork(() -> taskServcie.doTask("task2", new Task2Exception("exception from task 2")));
+            scope.join();
+
+            return task1.get() + " " + task2.get();
+        } catch (StructuredTaskScope.FailedException ex) {
+            log.error("Loi xay ra: " + ex.getMessage(), ex.getCause());
+        }
+        log.info("scope controller done");
+        return "ERROR";
     }
 }
