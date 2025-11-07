@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.concurrent.StructuredTaskScope;
+import java.util.concurrent.ThreadLocalRandom;
 
 @RestController
 @Slf4j
@@ -50,5 +51,15 @@ public class LogController {
         }
         log.info("scope controller done");
         return "ERROR";
+    }
+
+    @GetMapping("/value")
+    public String value() {
+        var i = ThreadLocalRandom.current().nextInt(1, 100);
+        ScopedValue.where(TuhuconScopeRequest.TUHUCON, "tuhucon-" + i)
+                .run(() -> {
+                    log.info("{}", TuhuconScopeRequest.TUHUCON.get());
+                });
+        return "xxx";
     }
 }
