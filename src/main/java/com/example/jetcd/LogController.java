@@ -6,9 +6,9 @@ import org.slf4j.MDC;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.concurrent.StructuredTaskScope;
-import java.util.concurrent.ThreadLocalRandom;
-
+//import java.util.concurrent.StructuredTaskScope;
+//import java.util.concurrent.ThreadLocalRandom;
+//
 @RestController
 @Slf4j
 @AllArgsConstructor
@@ -40,26 +40,26 @@ public class LogController {
 
     @GetMapping("/scope")
     public String scope() throws InterruptedException{
-        try(var scope = StructuredTaskScope.open()) {
-            var task1 = scope.fork(() -> taskServcie.doTask("task1", null));
-            var task2 = scope.fork(() -> taskServcie.doTask("task2", new Task2Exception("exception from task 2")));
-            scope.join();
-
-            return task1.get() + " " + task2.get();
-        } catch (StructuredTaskScope.FailedException ex) {
-            log.error("Loi xay ra: " + ex.getMessage(), ex.getCause());
-        }
-        log.info("scope controller done");
+//        try(var scope = StructuredTaskScope.open()) {
+//            var task1 = scope.fork(() -> taskServcie.doTask("task1", null));
+//            var task2 = scope.fork(() -> taskServcie.doTask("task2", new Task2Exception("exception from task 2")));
+//            scope.join();
+//
+//            return task1.get() + " " + task2.get();
+//        } catch (StructuredTaskScope.FailedException ex) {
+//            log.error("Loi xay ra: " + ex.getMessage(), ex.getCause());
+//        }
+//        log.info("scope controller done");
         return "ERROR";
     }
 
     @GetMapping("/value")
     public String value() {
-        var i = ThreadLocalRandom.current().nextInt(1, 100);
-        ScopedValue.where(TuhuconScopeRequest.TUHUCON, "tuhucon-" + i)
-                .run(() -> {
-                    log.info("{}", TuhuconScopeRequest.TUHUCON.get());
-                });
+//        var i = ThreadLocalRandom.current().nextInt(1, 100);
+//        ScopedValue.where(TuhuconScopeRequest.TUHUCON, "tuhucon-" + i)
+//                .run(() -> {
+//                    log.info("{}", TuhuconScopeRequest.TUHUCON.get());
+//                });
         return "xxx";
     }
 }

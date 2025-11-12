@@ -1,24 +1,18 @@
 package com.example.jetcd;
 
-import io.etcd.jetcd.*;
-import io.etcd.jetcd.lease.LeaseKeepAliveResponse;
-import io.grpc.stub.StreamObserver;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import java.net.URI;
-import java.nio.charset.StandardCharsets;
-import java.util.List;
-import java.util.UUID;
-import java.util.concurrent.ExecutionException;
-
+import org.springframework.http.converter.protobuf.ProtobufHttpMessageConverter;
 
 @Configuration
 @Slf4j
-public class EtcdConfiguration {
+public class BeanConfiguration {
+
+    @Bean
+    ProtobufHttpMessageConverter protobufHttpMessageConverter() {
+        return new ProtobufHttpMessageConverter();
+    }
 
     @Bean
     String getServiceName(EtcdProperties properties) {
