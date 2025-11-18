@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class UserController {
+public class UserProtoBufController {
 
     @GetMapping(path = "/user", produces = "application/x-protobuf")
     public ResponseEntity<byte[]> getUser() {
@@ -21,5 +21,14 @@ public class UserController {
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_TYPE, "application/x-protobuf")
                 .body(user.toByteArray());
+    }
+
+    @GetMapping(path = "/userjson")
+    public UserProto.User getUserJson() {
+        return UserProto.User.newBuilder()
+                .setId(2)
+                .setName("chich choe")
+                .setEmail("chichchoe@gmail.com")
+                .build();
     }
 }
