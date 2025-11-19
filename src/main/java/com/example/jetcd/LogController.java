@@ -16,6 +16,10 @@ public class LogController {
 
     private final TaskServcie taskServcie;
 
+    public record User(String name, Integer age) {
+
+    }
+
     @GetMapping("/hello")
     public String helloWorld() {
         log.atInfo()
@@ -26,6 +30,11 @@ public class LogController {
 
         return "Hello World";
 
+    }
+
+    @GetMapping("helloUser")
+    public User getUser() {
+        return new User("tu hu con", 40);
     }
 
     @GetMapping("/helloMDC")
