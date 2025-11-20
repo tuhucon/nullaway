@@ -6,15 +6,10 @@ import org.slf4j.MDC;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-//import java.util.concurrent.StructuredTaskScope;
-//import java.util.concurrent.ThreadLocalRandom;
-//
 @RestController
 @Slf4j
 @AllArgsConstructor
 public class LogController {
-
-    private final TaskServcie taskServcie;
 
     public record User(String name, Integer age) {
 

@@ -11,15 +11,12 @@ public class TokenExactorController {
 
     @GetMapping("check_token")
     public String checkToken(@RequestParam(required = false) String input) {
-        try {
-            TokenExactor tokenExactor = new DefaultTokenExactor();
-            String token = tokenExactor.exact(input);
+        TokenExactor tokenExactor = new DefaultTokenExactor();
+        String token = tokenExactor.exact(input);
+        if (token != null) {
             log.info("token length: {}", token.length());
-            return "token is: " + token;
-        } catch (Exception ex) {
-            log.error("ERROR: " , ex);
         }
-        return "ERROR";
+        return "token is: " + token;
     }
 
 }

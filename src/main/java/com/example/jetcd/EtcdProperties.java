@@ -1,6 +1,7 @@
 package com.example.jetcd;
 
 import lombok.Data;
+import org.jspecify.annotations.Nullable;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
@@ -12,9 +13,9 @@ import java.util.List;
 @Data
 public class EtcdProperties {
 
-    private List<URI> endpoints;
+    private @Nullable List<URI> endpoints;
 
-    private String electionName;
+    private @Nullable String electionName;
 
-    private String memberName;
+    private @Nullable String memberName;
 }
