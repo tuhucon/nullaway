@@ -1,9 +1,11 @@
 package com.example.jetcd;
 
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
-import org.jspecify.annotations.Nullable;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
+import org.springframework.validation.annotation.Validated;
 
 import java.net.URI;
 import java.util.List;
@@ -11,11 +13,16 @@ import java.util.List;
 @Component
 @ConfigurationProperties(prefix = "etcd")
 @Data
+@Validated
+@SuppressWarnings("NullAway.Init")
 public class EtcdProperties {
 
-    private @Nullable List<URI> endpoints;
+    @NotEmpty
+    private List<URI> endpoints;
 
-    private @Nullable String electionName;
+    @NotEmpty
+    private String electionName;
 
-    private @Nullable String memberName;
+    @NotEmpty
+    private String memberName;
 }
